@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #0d0d0f;
+  --bg-secondary: #111114;
+  --bg-card: #17171b;
+  --bg-input: #1c1c21;
+  --border: #2a2a32;
+  --border-light: #333340;
+  --accent: #7c6ff7;
+  --accent-dim: #5a55c8;
+  --accent-glow: rgba(124, 111, 247, 0.15);
+  --text-primary: #f0f0f5;
+  --text-secondary: #8b8b99;
+  --text-muted: #555565;
+  --user-bubble: #1e1d2e;
+  --user-border: #3a3760;
+  --assistant-bubble: #17171b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  height: 100%;
+  overflow: hidden;
+}
+
+#__next, main {
+  height: 100%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+/* Textarea auto-grow */
+textarea {
+  field-sizing: content;
+}
+
+/* Typing dots animation */
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.typing-dot:nth-child(1) { animation: blink 1.2s infinite 0s; }
+.typing-dot:nth-child(2) { animation: blink 1.2s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: blink 1.2s infinite 0.4s; }
+
+/* Streaming cursor */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.streaming-cursor::after {
+  content: '▋';
+  display: inline-block;
+  animation: cursor-blink 0.7s infinite;
+  color: var(--accent);
+  margin-left: 1px;
+  font-size: 0.85em;
+}
+
+/* Message fade-in */
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-enter {
+  animation: message-in 0.25s ease-out;
+}
+
+/* Glow pulse for send button */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124,111,247,0); }
+  50% { box-shadow: 0 0 12px 2px rgba(124,111,247,0.35); }
+}
+
+.btn-send:not(:disabled):hover {
+  animation: glow-pulse 1.5s infinite;
+}
